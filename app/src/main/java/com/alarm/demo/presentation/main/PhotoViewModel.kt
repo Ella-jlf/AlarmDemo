@@ -1,5 +1,6 @@
 package com.alarm.demo.presentation.main
 
+import android.content.Context
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alarm.demo.domain.usecase.GetPhotoUseCase
@@ -8,11 +9,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import org.orbitmvi.orbit.Container
+import org.orbitmvi.orbit.ContainerHost
+import org.orbitmvi.orbit.viewmodel.container
+import java.io.File
 
-class PhotoViewModel(
-    private val getPhotoListUseCase: GetPhotoUseCase,
-    private val savePhotoUseCase: SavePhotoUseCase
-) : ViewModel() {
+class PhotoViewModel() : ContainerHost<PhotoState, PhotoSideEffect>, ViewModel() {
+
+    override val container: Container<PhotoState, PhotoSideEffect>
+        get() = container<PhotoState, PhotoSideEffect>(PhotoState())
 
     private val _state = MutableStateFlow(PhotoState())
     val state = _state.asStateFlow()
@@ -33,21 +38,32 @@ class PhotoViewModel(
         }
     }
 
+    fun onPhotoSaved(path: File) {
+
+    }
+
+    fun getOutputDirectory(context: Context): File {
+        val mediaDir = context.externalMediaDirs.firstOrNull()?.let {
+            File(it, "AlarmDemoPhotos").apply { mkdirs() }
+        }
+        return if (mediaDir != null && mediaDir.exists()) mediaDir else context.filesDir
+    }
+
     private fun loadPhotos() = viewModelScope.launch {
 
-        val photos = getPhotoListUseCase.invoke()
+        /*val photos = getPhotoListUseCase.invoke()
 
         _state.update {
             it.copy(photoList = photos)
-        }
+        }*/
     }
 
     private fun search(date: String) = viewModelScope.launch {
 
-        val photos = getPhotoListUseCase.invoke()
+        /*  val photos = getPhotoListUseCase.invoke()
 
-        _state.update {
-            it.copy(photoList = photos)
-        }
+          _state.update {
+              it.copy(photoList = photos)
+          }*/
     }
 }
