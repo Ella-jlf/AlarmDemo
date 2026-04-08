@@ -6,5 +6,5 @@ import org.koin.core.module.Module
 import org.koin.dsl.module
 
 internal fun repoModule(): Module = module {
-    single<PhotoRepo> { PhotoRepoImpl(get()) }
+    single<PhotoRepo> { PhotoRepoImpl(get(), get()) }
 }

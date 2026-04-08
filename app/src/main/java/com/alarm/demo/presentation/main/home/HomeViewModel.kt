@@ -1,5 +1,6 @@
 package com.alarm.demo.presentation.main.home
 
+import android.net.Uri
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.alarm.demo.domain.entity.Photo
@@ -21,7 +22,9 @@ class HomeViewModel(
         loadPhotos()
     }
 
-    fun onPhotoSaved(photo: Photo) = intent {
+    fun onPhotoSaved(uri: Uri) = intent {
+
+        val photo = photoRepo.readPhotoMeta(uri)
 
         photoRepo.savePhoto(photo)
         loadPhotos()

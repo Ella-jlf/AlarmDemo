@@ -34,7 +34,8 @@ fun MainScreen() {
     val permissions = mutableListOf(
         Manifest.permission.READ_EXTERNAL_STORAGE,
         Manifest.permission.WRITE_EXTERNAL_STORAGE,
-        Manifest.permission.ACCESS_FINE_LOCATION
+        Manifest.permission.ACCESS_FINE_LOCATION,
+        Manifest.permission.ACCESS_BACKGROUND_LOCATION
     )
     val multiplePermissions = rememberMultiplePermissionsState(
         permissions = permissions

@@ -12,7 +12,7 @@ android {
 
     defaultConfig {
         applicationId = "com.alarm.demo"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 36
         versionCode = 1
         versionName = "1.0"
@@ -83,9 +83,13 @@ dependencies {
 
     implementation("com.google.android.gms:play-services-location:21.0.1")
 
-    implementation("com.yandex.android:maps.mobile:4.4.0-lite")
+    implementation("com.yandex.android:maps.mobile:4.33.1-lite")
 
     implementation("androidx.room:room-runtime:2.5.1")
     implementation("androidx.room:room-ktx:2.5.1")
     ksp("androidx.room:room-compiler:2.5.1")
+
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.8.0")
+
+    implementation("com.google.android.gms:play-services-maps:18.1.0")
 }

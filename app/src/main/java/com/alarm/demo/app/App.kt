@@ -13,7 +13,6 @@ class App: Application() {
     override fun onCreate() {
         super.onCreate()
         MapKitFactory.setApiKey("e3146047-8ee4-448f-af0f-b735e324d7c1")
-        MapKitFactory.initialize(this)
         startKoin {
             androidLogger()
             androidContext(this@App)
