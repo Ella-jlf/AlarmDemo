@@ -4,6 +4,7 @@ import com.alarm.demo.domain.entity.Photo
 
 interface PhotoRepo {
 
-    fun savePhoto(photoRepo: Photo)
-    fun getPhotoList(): List<Photo>
+    suspend fun savePhoto(photo: Photo)
+    suspend fun getPhotoList(): List<Photo>
+    suspend fun deletePhoto(photoId: String)
 }

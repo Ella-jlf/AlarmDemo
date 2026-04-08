@@ -6,19 +6,19 @@ import androidx.room.PrimaryKey
 import java.util.UUID
 
 @Entity
-class PhotoDto {
+data class PhotoDto(
 
     @PrimaryKey
-    var id: String = UUID.randomUUID().toString()
+    var id: String = UUID.randomUUID().toString(),
 
     @ColumnInfo
-    var fileName: String = ""
+    var fileName: String? = null,
     @ColumnInfo
-    var path: String = ""
+    var path: String? = null,
     @ColumnInfo
-    var date: Long = 0
+    var date: Long? = null,
     @ColumnInfo
-    var latitude: Double = 0.0
+    var latitude: Double? = null,
     @ColumnInfo
-    var longitude: Double = 0.0
-}
+    var longitude: Double? = null,
+)

@@ -1,4 +1,4 @@
-package com.alarm.demo.presentation.main.compose
+package com.alarm.demo.presentation.main.settings
 
 import android.content.Intent
 import android.net.Uri
